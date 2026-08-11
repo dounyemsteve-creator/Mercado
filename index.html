@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERCADO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0F13;
+    --bg-elev:#15181E;
+    --card:#1B1F27;
+    --card-hi:#232833;
+    --border:#2B303B;
+    --text:#F2F1ED;
+    --text-dim:#9BA0AC;
+    --text-dim2:#6E7381;
+    --orange:#FF6B00;
+    --orange-dark:#D95900;
+    --green:#33C77E;
+    --blue:#4C8DFF;
+    --red:#FF4D4D;
+    --gold:#E8B94D;
+    --radius:12px;
+    --shadow: 0 4px 18px rgba(0,0,0,0.35);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:74px; /* space for bottom nav */
+  }
+  h1,h2,h3,.display{ font-family:'Poppins',sans-serif; margin:0; }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  img{display:block;max-width:100%;}
+  input,select,textarea{font-family:inherit;}
+  ::selection{background:var(--orange);color:#fff;}
+
+  .app-shell{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;
+    border-left:1px solid var(--border);border-right:1px solid var(--border);}
+  @media(min-width:560px){ body{background:#000;} }
+
+  /* ===== Top utility bar ===== */
+  .util-bar{
+    display:flex;align-items:center;justify-content:space-between;padding:8px 14px;
+    background:var(--bg-elev);border-bottom:1px solid var(--border);font-size:12px;color:var(--text-dim);
+  }
+  .util-bar select{
+    background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;
+    padding:4px 8px;font-size:12px;
+  }
+  .util-bar .lang-btn{
+    background:var(--card);border:1px solid var(--border);color:var(--text-dim);border-radius:6px;
+    padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:0.03em;
+  }
+  .logo-mini{font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:0.02em;font-size:15px;}
+  .logo-mini span{color:var(--orange);}
+
+  /* ===== Banner ===== */
+  .banner{
+    max-height:120px; height:74px; background:var(--orange);
+    display:flex;align-items:center;justify-content:center; position:relative; overflow:hidden;
+    background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.08) 0 10px, transparent 10px 20px);
+  }
+  .banner b{
+    font-family:'Poppins',sans-serif;font-weight:800;color:#fff;font-size:15px;letter-spacing:0.04em;
+    text-align:center;line-height:1.3;text-shadow:0 1px 2px rgba(0,0,0,0.2);
+  }
+  .banner .pulse{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);width:8px;height:8px;background:#fff;
+    border-radius:50%;box-shadow:0 0 0 0 rgba(255,255,255,0.7); animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,255,255,0.6);}
+    70%{box-shadow:0 0 0 10px rgba(255,255,255,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}
+  }
+
+  /* ===== Search bar ===== */
+  .search-zone{padding:12px 14px;background:var(--bg);}
+  .search-bar{
+    display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--border);
+    border-radius:24px;padding:9px 14px;
+  }
+  .search-bar:focus-within{border-color:var(--orange);}
+  .search-bar input{
+    flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14px;
+  }
+  .search-bar input::placeholder{color:var(--text-dim2);}
+  .icon-btn{background:none;border:none;font-size:16px;line-height:1;padding:2px;color:var(--text-dim);}
+  .icon-btn.camera{
+    background:var(--orange);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;
+    justify-content:center;color:#fff;font-size:13px;
+  }
+
+  /* ===== Categories ===== */
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 14px;scrollbar-width:none;}
+  .cats::-webkit-scrollbar{display:none;}
+  .cat-chip{
+    flex-shrink:0;background:var(--card);border:1.5px solid var(--border);color:var(--text-dim);
+    padding:7px 14px;border-radius:20px;font-size:12.5px;font-weight:500;white-space:nowrap;
+  }
+  .cat-chip.active{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600;}
+
+  main{padding:0 14px 20px;}
+  .section-title{
+    font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);
+    font-weight:600;margin:18px 0 10px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* ===== Product grid ===== */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;position:relative;
+  }
+  .card img{width:100%;aspect-ratio:1/1;object-fit:cover;}
+  .card .badge{
+    position:absolute;top:8px;left:8px;background:rgba(13,15,19,0.85);backdrop-filter:blur(4px);
+    color:var(--gold);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;
+    padding:3px 8px;border-radius:10px;border:1px solid rgba(232,185,77,0.4);
+  }
+  .card .badge.mercado{color:var(--green);border-color:rgba(51,199,126,0.4);}
+  .card .watch-toggle{
+    position:absolute;top:8px;right:8px;background:rgba(13,15,19,0.7);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;border:none;font-size:13px;color:#fff;
+  }
+  .card .watch-toggle.active{color:var(--gold);}
+  .card-body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1;}
+  .card-title{font-size:12.5px;font-weight:500;line-height:1.3;max-height:2.6em;overflow:hidden;}
+  .card-country{font-size:10.5px;color:var(--text-dim2);}
+  .card-price{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--orange);font-size:15px;margin-top:2px;}
+  .card-cta{
+    margin-top:4px;background:var(--card-hi);border:1px solid var(--border);color:var(--text);
+    padding:7px;border-radius:8px;font-size:11.5px;font-weight:600;text-align:center;
+  }
+
+  /* ===== eBay results block ===== */
+  .ebay-result{
+    display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px;margin-bottom:10px;align-items:center;
+  }
+  .ebay-result img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;}
+  .ebay-result .info{flex:1;min-width:0;}
+  .ebay-result .src{font-size:10px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;}
+  .ebay-result .t{font-size:13px;font-weight:500;margin:2px 0;}
+  .ebay-result .p{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-dim);}
+  .ebay-result .country{font-size:10.5px;color:var(--text-dim2);}
+  .import-btn{
+    background:var(--orange);color:#fff;border:none;padding:9px 12px;border-radius:8px;font-size:11.5px;
+    font-weight:700;white-space:nowrap;
+  }
+  .import-btn:disabled{background:var(--green);}
+
+  /* ===== Buttons ===== */
+  .btn{border:none;border-radius:10px;padding:12px;font-weight:600;font-size:14px;width:100%;}
+  .btn-primary{background:var(--orange);color:#fff;}
+  .btn-primary:hover{background:var(--orange-dark);}
+  .btn-secondary{background:var(--card-hi);color:var(--text);border:1px solid var(--border);}
+  .btn-ghost{background:none;color:var(--text-dim);border:1px solid var(--border);}
+  .btn-row{display:flex;gap:10px;}
+  .btn-row .btn{width:auto;flex:1;}
+
+  /* ===== Product detail ===== */
+  .pd-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);}
+  .pd-badges{display:flex;gap:8px;margin:10px 0 6px;}
+  .pd-title{font-size:19px;font-weight:600;line-height:1.3;margin-bottom:6px;}
+  .pd-price{font-family:'IBM Plex Mono',monospace;font-size:26px;color:var(--orange);font-weight:700;margin-bottom:4px;}
+  .pd-country{font-size:12px;color:var(--text-dim);margin-bottom:14px;}
+  .pd-actions{display:flex;gap:10px;margin-bottom:16px;}
+  .pd-desc{font-size:13.5px;color:var(--text-dim);line-height:1.6;margin-bottom:16px;}
+  .pd-extra-row{display:flex;gap:8px;margin-bottom:10px;}
+  .offer-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:14px;}
+  .offer-box input{
+    width:100%;background:var(--bg-elev);border:1px solid var(--border);color:var(--text);border-radius:8px;
+    padding:9px 10px;font-size:13.5px;margin:8px 0;
+  }
+  .help-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+  .help-box .qa{margin-top:10px;background:var(--bg-elev);border-radius:8px;padding:10px;font-size:13px;color:var(--text-dim);min-height:20px;}
+  .support-line{display:flex;gap:8px;margin-top:10px;}
+
+  /* ===== Cart ===== */
+  .cart-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);}
+  .cart-row img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;}
+  .cart-row .info{flex:1;min-width:0;}
+  .cart-row .name{font-size:13px;font-weight:500;}
+  .cart-row .unit{font-size:11.5px;color:var(--text-dim);}
+  .qty-ctrl{display:flex;align-items:center;gap:8px;}
+  .qty-ctrl button{
+    width:24px;height:24px;border:1px solid var(--border);background:var(--card-hi);color:var(--text);
+    border-radius:6px;font-weight:600;
+  }
+  .qty-ctrl span{min-width:14px;text-align:center;font-size:13px;}
+  .totals-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:14px;}
+  .totals-box .row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--text-dim);}
+  .totals-box .row.grand{color:var(--text);font-weight:700;font-size:16px;border-top:1px solid var(--border);margin-top:6px;padding-top:10px;}
+
+  /* ===== Forms ===== */
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);margin-bottom:5px;}
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;
+    padding:10px 12px;font-size:14px;outline:none;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);}
+  .field-row{display:flex;gap:10px;}
+  .field-row .field{flex:1;}
+  .panel{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;}
+  .panel h3{font-size:15px;margin-bottom:12px;}
+  .step-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px;}
+  .step-dots span{width:7px;height:7px;border-radius:50%;background:var(--border);}
+  .step-dots span.active{background:var(--orange);}
+  .pay-options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+  .pay-opt{
+    display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--border);
+    border-radius:10px;padding:12px 14px;font-size:13.5px;font-weight:500;
+  }
+  .pay-opt input{accent-color:var(--orange);}
+  .pay-opt .pi{font-size:18px;}
+  .demo-note{
+    background:rgba(51,199,126,0.08);border:1px dashed var(--green);color:#8fe8bd;padding:9px 11px;
+    border-radius:8px;font-size:11.5px;line-height:1.5;margin-bottom:14px;
+  }
+
+  /* ===== Confirm ===== */
+  .confirm-wrap{text-align:center;padding:40px 10px;}
+  .stamp{
+    width:88px;height:88px;border:3px solid var(--green);border-radius:50%;margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:800;font-size:30px;
+  }
+  .order-id{font-family:'IBM Plex Mono',monospace;background:var(--card);border:1px dashed var(--border);
+    padding:10px 14px;border-radius:8px;display:inline-block;margin:14px 0;font-size:13px;}
+
+  /* ===== My Mercado ===== */
+  .account-card{
+    background:linear-gradient(135deg,var(--card-hi),var(--card)); border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;
+  }
+  .avatar-circle{
+    width:52px;height:52px;border-radius:50%;background:var(--orange);display:flex;align-items:center;
+    justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;color:#fff;flex-shrink:0;
+  }
+  .account-name{font-size:16px;font-weight:600;}
+  .account-email{font-size:12px;color:var(--text-dim);}
+  .account-edit{margin-left:auto;background:var(--card);border:1px solid var(--border);color:var(--text-dim);
+    padding:6px 12px;border-radius:8px;font-size:11.5px;}
+  .mm-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;}
+  .mm-tab{
+    flex-shrink:0;background:var(--card);border:1px solid var(--border);color:var(--text-dim);padding:7px 13px;
+    border-radius:18px;font-size:12px;font-weight:600;
+  }
+  .mm-tab.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .mm-list-item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:10px;margin-bottom:8px;}
+  .mm-list-item img{width:44px;height:44px;object-fit:cover;border-radius:8px;}
+  .mm-list-item .t{font-size:12.5px;font-weight:500;}
+  .mm-list-item .sub{font-size:11px;color:var(--text-dim);}
+  .mm-status{margin-left:auto;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;}
+  .mm-status.pending{background:rgba(232,185,77,0.15);color:var(--gold);}
+  .mm-status.done{background:rgba(51,199,126,0.15);color:var(--green);}
+  .empty-note{color:var(--text-dim);font-size:13px;text-align:center;padding:26px 10px;}
+
+  /* ===== Inbox ===== */
+  .inbox-item{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px;margin-bottom:10px;}
+  .inbox-icon{width:36px;height:36px;border-radius:50%;background:var(--card-hi);display:flex;align-items:center;
+    justify-content:center;font-size:16px;flex-shrink:0;}
+  .inbox-item .title{font-size:13px;font-weight:600;}
+  .inbox-item .body{font-size:12px;color:var(--text-dim);margin-top:2px;line-height:1.4;}
+  .inbox-item .time{font-size:10.5px;color:var(--text-dim2);margin-top:4px;}
+
+  /* ===== Affiliate ===== */
+  .aff-hero{
+    background:linear-gradient(135deg,#241708,#1B1F27); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px 18px;margin-bottom:16px;text-align:center;
+  }
+  .aff-hero .pct{font-family:'Poppins',sans-serif;font-weight:800;font-size:52px;color:var(--orange);line-height:1;}
+  .aff-hero p{font-size:12.5px;color:var(--text-dim);margin-top:6px;}
+  .aff-product{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:10px;}
+  .aff-product-top{display:flex;gap:10px;}
+  .aff-product img{width:56px;height:56px;object-fit:cover;border-radius:8px;}
+  .aff-product .t{font-size:12.5px;font-weight:600;}
+  .aff-product .d{font-size:11.5px;color:var(--text-dim);margin-top:2px;line-height:1.4;}
+  .aff-commission{font-family:'IBM Plex Mono',monospace;color:var(--green);font-size:12.5px;font-weight:700;margin-top:4px;}
+  .avatar-select{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+  .avatar-opt{
+    background:var(--bg-elev);border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;
+    font-size:11.5px;text-align:center;flex:1;min-width:70px;
+  }
+  .avatar-opt.active{border-color:var(--orange);background:rgba(255,107,0,0.08);}
+  .avatar-opt .em{font-size:20px;}
+  .ad-output{
+    background:var(--bg-elev);border:1px dashed var(--border);border-radius:8px;padding:12px;font-size:13px;
+    color:var(--text-dim);margin-top:10px;min-height:50px;white-space:pre-wrap;
+  }
+  .ref-link-box{display:flex;gap:8px;margin-top:8px;}
+  .ref-link-box input{flex:1;font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:var(--card);
+    border:1px solid var(--border);color:var(--text);padding:9px 10px;border-radius:8px;}
+  .chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding:10px 4px 0;}
+  .chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .chart .bar{width:100%;background:var(--orange);border-radius:4px 4px 0 0;min-height:3px;}
+  .chart .lbl{font-size:9.5px;color:var(--text-dim2);margin-top:5px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;}
+  .stat-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+  .stat-box .num{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:700;}
+  .stat-box .lbl{font-size:9.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;}
+
+  /* ===== Bottom nav ===== */
+  .bottom-nav{
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%;max-width:520px;
+    background:var(--bg-elev); border-top:1px solid var(--border); display:flex; z-index:50;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .nav-item{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none;
+    color:var(--text-dim2); font-size:9.5px; font-weight:600; padding:6px 2px; position:relative;
+  }
+  .nav-item .ic{font-size:19px;}
+  .nav-item.active{color:var(--orange);}
+  .nav-badge{
+    position:absolute; top:2px; right:22%; background:var(--red); color:#fff; font-size:8.5px;
+    min-width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  }
+
+  .toast{
+    position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--card-hi);color:var(--text);padding:11px 20px;border-radius:10px;font-size:13px;font-weight:500;
+    border:1px solid var(--orange); opacity:0;pointer-events:none;transition:all .25s ease;z-index:100;max-width:80%;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .back-btn{background:none;border:none;color:var(--text-dim);font-size:13px;margin-bottom:12px;display:flex;align-items:center;gap:4px;}
+  input[type=file]{display:none;}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="util-bar">
+    <div class="logo-mini">MERCA<span>DO</span></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select id="countrySel" onchange="onCountryChange()"></select>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </div>
+
+  <!-- BANNER -->
+  <div class="banner"><b id="bannerText">FLASH SALE | LIVRAISON 10 JOURS</b><div class="pulse"></div></div>
+
+  <!-- SEARCH -->
+  <div class="search-zone">
+    <div class="search-bar">
+      <span class="icon-btn">🔍</span>
+      <input id="searchInput" type="text" placeholder="Search eBay products..." onkeydown="if(event.key==='Enter')runSearch()">
+      <button class="icon-btn camera" onclick="triggerImageSearch()" title="Snap a photo to search">📷</button>
+      <input type="file" id="imgSearchInput" accept="image/*" onchange="handleImageSearch()">
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="cats" id="catBar"></div>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="view active" id="view-home">
+      <div id="searchResultsZone"></div>
+      <div class="section-title" id="gridTitle">Products for you</div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- PRODUCT DETAIL -->
+    <section class="view" id="view-product">
+      <button class="back-btn" onclick="showView('home')">← Back</button>
+      <div id="productDetailWrap"></div>
+    </section>
+
+    <!-- CART -->
+    <section class="view" id="view-cart">
+      <h2 style="font-size:19px;margin-bottom:14px;">Your Cart</h2>
+      <div id="cartItemsWrap"></div>
+      <div id="cartTotalsWrap"></div>
+    </section>
+
+    <!-- CHECKOUT: signup -->
+    <section class="view" id="view-signup">
+      <button class="back-btn" onclick="showView('cart')">← Back to cart</button>
+      <div class="step-dots"><span class="active"></span><span></span><span></span></div>
+      <div class="panel">
+        <h3>We need a bit more info</h3>
+        <p style="font-size:12px;color:var(--text-dim);margin:-6px 0 12px;">Your item stays safely in your cart while you finish this.</p>
+        <div class="field"><label>Full name</label><input id="su-name" placeholder="Jordan Rivera"></div>
+        <div class="field"><label>Email</label><input id="su-email" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Phone number</label><input id="su-phone" placeholder="+212 6XX XXX XXX"></div>
+        <div class="field"><label>Address</label><input id="su-address" placeholder="Street, number"></div>
+        <div class="field-row">
+          <div class="field"><label>City</label><input id="su-city" placeholder="City"></div>
+          <div class="field"><label>ZIP / Postal</label><input id="su-zip" placeholder="00000"></div>
+        </div>
+        <button class="btn btn-primary" onclick="submitSignup()">Continue</button>
+      </div>
+    </section>
+
+    <!-- CHECKOUT: confirm address -->
+    <section class="view" id="view-address">
+      <button class="back-btn" onclick="showView('cart')">← Back to cart</button>
+      <div class="step-dots"><span class="active"></span><span class="active"></span><span></span></div>
+      <div class="panel">
+        <h3>Confirm delivery address</h3>
+        <div id="addressReadout" style="font-size:13.5px;color:var(--text-dim);line-height:1.7;margin-bottom:12px;"></div>
+        <button class="btn btn-ghost" style="margin-bottom:10px;" onclick="showView('signup')">Edit address</button>
+        <button class="btn btn-primary" onclick="showView('payment')">Confirm & continue</button>
+      </div>
+    </section>
+
+    <!-- CHECKOUT: payment -->
+    <section class="view" id="view-payment">
+      <button class="back-btn" onclick="showView('address')">← Back</button>
+      <div class="step-dots"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+      <div class="panel">
+        <h3>Payment method</h3>
+        <div class="demo-note">Demo checkout — no real payment is processed or stored. Real Visa/Mastercard, Google Pay and Binance Pay integrations require a licensed payment processor on the backend.</div>
+        <div class="pay-options">
+          <label class="pay-opt"><input type="radio" name="pay" value="card" checked><span class="pi">💳</span> Visa / Mastercard</label>
+          <label class="pay-opt"><input type="radio" name="pay" value="gpay"><span class="pi">🅖</span> Google Pay</label>
+          <label class="pay-opt"><input type="radio" name="pay" value="binance"><span class="pi">🟡</span> Binance Pay</label>
+        </div>
+        <div id="cardFieldsWrap">
+          <div class="field"><label>Card number</label><input id="pay-card" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+          <div class="field-row">
+            <div class="field"><label>Expiry</label><input id="pay-exp" placeholder="MM/YY" maxlength="5"></div>
+            <div class="field"><label>CVC</label><input id="pay-cvc" placeholder="123" maxlength="4"></div>
+          </div>
+        </div>
+        <div id="payTotalLine" style="font-size:14px;margin:10px 0 14px;color:var(--text-dim);"></div>
+        <button class="btn btn-primary" id="payBtn" onclick="submitPayment()">Pay now</button>
+      </div>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section class="view" id="view-confirm">
+      <div class="confirm-wrap">
+        <div class="stamp">✓</div>
+        <h2 style="font-size:20px;">Order placed</h2>
+        <p style="color:var(--text-dim);font-size:13px;margin-top:8px;">Our team will reach out to confirm your order before it ships.</p>
+        <div class="order-id mono" id="orderIdOut"></div>
+        <div><button class="btn btn-secondary" onclick="showView('home')">Continue shopping</button></div>
+      </div>
+    </section>
+
+    <!-- MY MERCADO -->
+    <section class="view" id="view-mymercado">
+      <div class="account-card" id="accountCard"></div>
+      <div class="mm-tabs">
+        <button class="mm-tab active" data-tab="watchlist" onclick="setMMTab('watchlist')">Watchlist</button>
+        <button class="mm-tab" data-tab="saved" onclick="setMMTab('saved')">Saved</button>
+        <button class="mm-tab" data-tab="purchases" onclick="setMMTab('purchases')">Purchases</button>
+        <button class="mm-tab" data-tab="offers" onclick="setMMTab('offers')">Bids & Offers</button>
+      </div>
+      <div id="mmTabContent"></div>
+      <div class="section-title" style="margin-top:22px;">Recently viewed</div>
+      <div id="recentlyViewedWrap"></div>
+    </section>
+
+    <!-- INBOX -->
+    <section class="view" id="view-inbox">
+      <h2 style="font-size:19px;margin-bottom:14px;">Inbox</h2>
+      <div id="inboxWrap"></div>
+    </section>
+
+    <!-- AFFILIATE -->
+    <section class="view" id="view-affiliate">
+      <div class="aff-hero">
+        <div class="pct">15%</div>
+        <p>Commission on every MERCADO product you help sell.</p>
+      </div>
+
+      <div id="affSignupZone" class="panel">
+        <h3>Join the Affiliate Program</h3>
+        <div class="field"><label>Name</label><input id="af-name" placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input id="af-email" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Bio / social link (optional)</label><input id="af-bio" placeholder="Instagram, TikTok, website…"></div>
+        <button class="btn btn-primary" onclick="joinAffiliate()">Sign up</button>
+      </div>
+
+      <div id="affDashZone" style="display:none;">
+        <div class="panel" id="affWelcomePanel"></div>
+
+        <div class="panel">
+          <h3>Your referral link</h3>
+          <div class="ref-link-box"><input id="affRefLink" readonly><button class="btn-secondary btn" style="width:auto;padding:9px 14px;" onclick="copyAffLink()">Copy</button></div>
+        </div>
+
+        <div class="panel">
+          <h3>Monthly sales</h3>
+          <div class="chart" id="affChart"></div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="num" id="affTotalSales">0</div><div class="lbl">Sales (6mo)</div></div>
+            <div class="stat-box"><div class="num mono" id="affTotalEarned">€0</div><div class="lbl">Earned (15%)</div></div>
+            <div class="stat-box"><div class="num" id="affAvatarLbl">—</div><div class="lbl">Avatar</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Choose your ad avatar</h3>
+          <div class="avatar-select" id="avatarSelect"></div>
+        </div>
+
+        <div class="section-title">Products & your commission</div>
+        <div id="affProductsWrap"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home" onclick="showView('home')"><span class="ic">🏠</span>Home</button>
+    <button class="nav-item" data-view="mymercado" onclick="showView('mymercado')"><span class="ic">👤</span>My Mercado</button>
+    <button class="nav-item" data-view="home-search" onclick="focusSearch()"><span class="ic">🔍</span>Search</button>
+    <button class="nav-item" data-view="inbox" onclick="showView('inbox')"><span class="ic">🔔</span>Inbox<span class="nav-badge" id="inboxBadge" style="display:none;">0</span></button>
+    <button class="nav-item" data-view="affiliate" onclick="showView('affiliate')"><span class="ic">💰</span>Affiliate</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* =========================================================
+   MERCADO — demo marketplace (in-memory state, no backend)
+   ========================================================= */
+
+const SUPPORT_PHONE = "697428505"; // business contact — confirm intl format before going live
+
+const STRINGS = {
+  en:{ banner:"FLASH SALE | 10-DAY DELIVERY", search:"Search eBay products...", grid:"Products for you" },
+  fr:{ banner:"FLASH SALE | LIVRAISON 10 JOURS", search:"Rechercher des produits eBay...", grid:"Produits pour vous" }
+};
+let lang = (navigator.language||'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+
+const COUNTRIES = [
+  {code:"FR", name:"France", currency:"EUR", symbol:"€", rate:1},
+  {code:"MA", name:"Morocco", currency:"MAD", symbol:"MAD", rate:10.9},
+  {code:"US", name:"United States", currency:"USD", symbol:"$", rate:1.08},
+  {code:"GB", name:"United Kingdom", currency:"GBP", symbol:"£", rate:0.85},
+  {code:"DE", name:"Germany", currency:"EUR", symbol:"€", rate:1},
+  {code:"CA", name:"Canada", currency:"CAD", symbol:"CA$", rate:1.47},
+  {code:"AE", name:"UAE", currency:"AED", symbol:"AED", rate:3.97},
+  {code:"ES", name:"Spain", currency:"EUR", symbol:"€", rate:1},
+];
+let clientCountry = COUNTRIES[0];
+
+const CATEGORIES = ["All","Live","Fashion","Art & Antiques","Motors","Electronics","Saved"];
+
+/* ---------------- Product data (MERCADO-owned) ---------------- */
+let mercadoProducts = [
+  {id:'m1',title:"Studio Monitor Headphones",price:64.00,cat:"Electronics",img:"https://picsum.photos/seed/mheadphones/400/400",desc:"Closed-back studio headphones, flat response, detachable cable.",source:'mercado',live:true},
+  {id:'m2',title:"Leather Chelsea Boots",price:89.00,cat:"Fashion",img:"https://picsum.photos/seed/mboots/400/400",desc:"Full-grain leather, elastic side panels, stacked heel.",source:'mercado',live:false},
+  {id:'m3',title:"Restored Vintage Globe",price:112.00,cat:"Art & Antiques",img:"https://picsum.photos/seed/mglobe/400/400",desc:"1960s cartography, restored brass meridian, minor wear on base.",source:'mercado',live:false},
+  {id:'m4',title:"Alloy Wheel Set (4x)",price:340.00,cat:"Motors",img:"https://picsum.photos/seed/mwheels/400/400",desc:"17-inch alloy wheels, refurbished, fits most compact sedans.",source:'mercado',live:true},
+  {id:'m5',title:"Mechanical Desk Keyboard",price:72.00,cat:"Electronics",img:"https://picsum.photos/seed/mkeyboard/400/400",desc:"Hot-swap switches, PBT keycaps, USB-C.",source:'mercado',live:false},
+  {id:'m6',title:"Wool Overcoat",price:135.00,cat:"Fashion",img:"https://picsum.photos/seed/mcoat/400/400",desc:"Double-breasted, heavyweight wool blend, tailored fit.",source:'mercado',live:false},
+];
+let importedProducts = []; // items pulled in from eBay
+
+/* ---------------- Mock eBay database (simulated) ---------------- */
+const EBAY_DB = [
+  {id:'e1',title:"Canon AE-1 35mm Film Camera",price:20.00,country:"Germany",flag:"🇩🇪",img:"https://picsum.photos/seed/canonae1/400/400",desc:"Classic manual SLR body, light meter working, some brassing on edges."},
+  {id:'e2',title:"Nike Air Cushion Sneakers",price:38.00,country:"USA",flag:"🇺🇸",img:"https://picsum.photos/seed/sneakers1/400/400",desc:"Lightly worn running shoes, size 42, original box included."},
+  {id:'e3',title:"Antique Brass Telescope",price:65.00,country:"United Kingdom",flag:"🇬🇧",img:"https://picsum.photos/seed/telescope1/400/400",desc:"Three-draw brass telescope, tripod not included, working optics."},
+  {id:'e4',title:"Off-Road Motorcycle Helmet",price:54.00,country:"Spain",flag:"🇪🇸",img:"https://picsum.photos/seed/helmet1/400/400",desc:"DOT certified, size L, ventilated shell, visor included."},
+  {id:'e5',title:"Wireless Gaming Mouse",price:24.00,country:"Morocco",flag:"🇲🇦",img:"https://picsum.photos/seed/mouse1/400/400",desc:"16000 DPI sensor, rechargeable, RGB lighting."},
+  {id:'e6',title:"Hand-carved Wooden Chess Set",price:47.00,country:"France",flag:"🇫🇷",img:"https://picsum.photos/seed/chess1/400/400",desc:"Full wooden chess set with folding board, minor nicks on two pieces."},
+  {id:'e7',title:"4K Action Camera",price:59.00,country:"UAE",flag:"🇦🇪",img:"https://picsum.photos/seed/actioncam1/400/400",desc:"Waterproof housing, image stabilization, includes mounting kit."},
+  {id:'e8',title:"Vintage Denim Jacket",price:31.00,country:"Canada",flag:"🇨🇦",img:"https://picsum.photos/seed/denimjkt1/400/400",desc:"90s wash, size M, some fading consistent with age."},
+];
+
+/* ---------------- State ---------------- */
+let cart = {};
+let user = null;
+let watchlist = new Set();
+let saved = new Set();
+let purchases = [];
+let offers = [];
+let recentlyViewed = [];
+let inbox = [];
+let currentProductId = null;
+let activeCat = "All";
+let affiliate = null;
+let affSelectedAvatar = 0;
+
+const AVATARS = [
+  {emoji:"⚡",name:"Hype Hunter",voice:"energetic, deal-driven, urgency-focused"},
+  {emoji:"🧘",name:"Chill Minimalist",voice:"calm, understated, quality-focused"},
+  {emoji:"👑",name:"Luxury Curator",voice:"refined, aspirational, premium tone"},
+  {emoji:"🛠️",name:"Practical Expert",voice:"straightforward, specs-first, trustworthy"},
+];
+
+/* ---------------- Init ---------------- */
+function init(){
+  const sel = document.getElementById('countrySel');
+  sel.innerHTML = COUNTRIES.map((c,i)=>`<option value="${i}">${c.name} (${c.symbol})</option>`).join('');
+  renderLang();
+  renderCatBar();
+  renderGrid();
+  updateInboxBadge();
+  seedInbox();
+  document.getElementById('affRefLink').value = '';
+}
+function seedInbox(){
+  inbox.push({icon:"🎉",title:"Welcome to MERCADO",body:"Flash sale is live — new items are dropping daily.",time:"Just now"});
+  renderInbox();
+}
+function renderLang(){
+  document.getElementById('bannerText').textContent = STRINGS[lang].banner;
+  document.getElementById('searchInput').placeholder = STRINGS[lang].search;
+  document.getElementById('gridTitle').textContent = STRINGS[lang].grid;
+  document.getElementById('langBtn').textContent = lang.toUpperCase();
+}
+function toggleLang(){ lang = lang==='en' ? 'fr' : 'en'; renderLang(); }
+function onCountryChange(){
+  clientCountry = COUNTRIES[document.getElementById('countrySel').value];
+  renderGrid();
+  showToast(`Prices shown in ${clientCountry.currency}`);
+}
+function fmt(priceEUR){
+  return `${clientCountry.symbol}${(priceEUR*clientCountry.rate).toFixed(2)}`;
+}
+
+/* ---------------- Views ---------------- */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='cart') renderCart();
+  if(name==='mymercado') renderMyMercado();
+  if(name==='inbox') renderInbox();
+  if(name==='affiliate') renderAffiliate();
+  if(name==='address') renderAddressReadout();
+  if(name==='payment') renderPayment();
+}
+function focusSearch(){ showView('home'); document.getElementById('searchInput').focus(); }
+
+/* ---------------- Categories ---------------- */
+function renderCatBar(){
+  document.getElementById('catBar').innerHTML = CATEGORIES.map(c=>
+    `<button class="cat-chip ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`
+  ).join('');
+}
+function setCat(c){ activeCat=c; renderCatBar(); renderGrid(); }
+
+function allProducts(){ return [...mercadoProducts, ...importedProducts]; }
+
+/* ---------------- Grid rendering ---------------- */
+function renderGrid(){
+  let items = allProducts();
+  if(activeCat==="Live") items = items.filter(p=>p.live);
+  else if(activeCat==="Saved") items = items.filter(p=>saved.has(p.id));
+  else if(activeCat!=="All") items = items.filter(p=>p.cat===activeCat);
+
+  const grid = document.getElementById('productGrid');
+  if(items.length===0){
+    grid.innerHTML = `<p class="empty-note" style="grid-column:1/-1;">No items here yet.</p>`;
+    return;
+  }
+  grid.innerHTML = items.map(p=>cardHTML(p)).join('');
+}
+function cardHTML(p){
+  const badge = p.source==='ebay' ? `<span class="badge">New on MERCADO</span>` : `<span class="badge mercado">MERCADO</span>`;
+  const isWatched = watchlist.has(p.id);
+  return `
+    <div class="card">
+      ${badge}
+      <button class="watch-toggle ${isWatched?'active':''}" onclick="event.stopPropagation();toggleWatch('${p.id}')">★</button>
+      <img src="${p.img}" alt="${p.title}" onclick="openProduct('${p.id}')">
+      <div class="card-body" onclick="openProduct('${p.id}')">
+        <div class="card-title">${p.title}</div>
+        <div class="card-country">${p.country ? p.flag+' '+p.country : 'MERCADO stock'}</div>
+        <div class="card-price">${fmt(p.price)}</div>
+        <div class="card-cta">View item</div>
+      </div>
+    </div>`;
+}
+function toggleWatch(id){
+  if(watchlist.has(id)) watchlist.delete(id); else watchlist.add(id);
+  renderGrid();
+  if(document.getElementById('view-product').classList.contains('active')) renderProductDetail(currentProductId);
+}
+
+/* ---------------- Search + eBay import ---------------- */
+function findProduct(id){ return allProducts().find(p=>p.id===id); }
+
+function runSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const zone = document.getElementById('searchResultsZone');
+  if(!q){ zone.innerHTML=''; return; }
+
+  const localMatches = allProducts().filter(p=>p.title.toLowerCase().includes(q));
+  const ebayMatches = EBAY_DB.filter(p=>p.title.toLowerCase().includes(q) && !importedProducts.find(ip=>ip.sourceId===p.id));
+
+  let html = `<div class="section-title">Results for "${q}"</div>`;
+
+  if(localMatches.length){
+    html += `<div class="grid" style="margin-bottom:16px;">${localMatches.map(p=>cardHTML(p)).join('')}</div>`;
+  }
+
+  if(ebayMatches.length){
+    html += `<div class="section-title">From eBay — not yet in MERCADO</div>`;
+    html += ebayMatches.map(p=>ebayRowHTML(p)).join('');
+  } else if(!localMatches.length){
+    // nothing in store at all — offer to auto-source similar items from eBay
+    const fallback = EBAY_DB.slice(0,3);
+    html += `<div class="section-title">Not in store yet — sourced from eBay for you</div>`;
+    html += fallback.map(p=>ebayRowHTML(p)).join('');
+  }
+  zone.innerHTML = html;
+}
+
+function ebayRowHTML(p){
+  return `
+    <div class="ebay-result" id="ebay-row-${p.id}">
+      <img src="${p.img}" alt="${p.title}">
+      <div class="info">
+        <div class="src">eBay · ${p.flag} ${p.country}</div>
+        <div class="t">${p.title}</div>
+        <div class="p mono">€${p.price.toFixed(2)}</div>
+      </div>
+      <button class="import-btn" onclick="importFromEbay('${p.id}')">ADD TO MERCADO +5€</button>
+    </div>`;
+}
+
+async function importFromEbay(ebayId){
+  const src = EBAY_DB.find(p=>p.id===ebayId);
+  if(!src) return;
+  const btn = document.querySelector(`#ebay-row-${ebayId} .import-btn`);
+  if(btn){ btn.disabled=true; btn.textContent='Importing…'; }
+
+  const fee = src.price*0.10 + 5;
+  const newPrice = src.price + fee;
+  const newTitle = "Trendy " + src.title;
+
+  let newDesc = await rewriteDescriptionAI(src.title, src.desc);
+
+  const newProduct = {
+    id:'imp-'+Date.now(), sourceId:src.id, title:newTitle, price:Math.round(newPrice*100)/100,
+    cat: guessCategory(src.title), img:src.img, desc:newDesc, source:'ebay',
+    country:src.country, flag:src.flag, live:false
+  };
+  importedProducts.unshift(newProduct);
+
+  inbox.unshift({icon:"📦",title:"New arrival on MERCADO",body:`"${newTitle}" just landed — sourced from ${src.country}.`,time:"Just now"});
+  updateInboxBadge();
+  renderInbox();
+
+  if(btn){ btn.disabled=true; btn.textContent='Added ✓'; }
+  showToast("Imported to MERCADO");
+  renderGrid();
+}
+
+function guessCategory(title){
+  const t = title.toLowerCase();
+  if(/camera|mouse|headphone|keyboard|action cam/.test(t)) return "Electronics";
+  if(/jacket|sneaker|boot|coat/.test(t)) return "Fashion";
+  if(/telescope|chess|globe|antique/.test(t)) return "Art & Antiques";
+  if(/helmet|wheel|motor/.test(t)) return "Motors";
+  return "Electronics";
+}
+
+/* ---------------- Image search (simulated) ---------------- */
+function triggerImageSearch(){ document.getElementById('imgSearchInput').click(); }
+function handleImageSearch(){
+  const zone = document.getElementById('searchResultsZone');
+  zone.innerHTML = `<div class="section-title">Searching by photo…</div>`;
+  setTimeout(()=>{
+    const matches = [...EBAY_DB].sort(()=>0.5-Math.random()).slice(0,3);
+    let html = `<div class="section-title">Visual matches from eBay</div>`;
+    html += matches.map(p=>ebayRowHTML(p)).join('');
+    html += `<p style="font-size:11px;color:var(--text-dim2);margin-top:4px;">Demo: real visual search would use an image-matching model against live eBay listings.</p>`;
+    zone.innerHTML = html;
+  }, 900);
+}
+
+/* ---------------- Product detail ---------------- */
+function openProduct(id){
+  currentProductId = id;
+  const p = findProduct(id);
+  if(!p) return;
+  if(!recentlyViewed.find(r=>r.id===id)){
+    recentlyViewed.unshift(p);
+    if(recentlyViewed.length>8) recentlyViewed.pop();
+  }
+  renderProductDetail(id);
+  showView('product');
+}
+function renderProductDetail(id){
+  const p = findProduct(id);
+  if(!p) return;
+  const isWatched = watchlist.has(id);
+  const isSaved = saved.has(id);
+  document.getElementById('productDetailWrap').innerHTML = `
+    <img class="pd-img" src="${p.img}" alt="${p.title}">
+    <div class="pd-badges">
+      ${p.source==='ebay' ? `<span class="badge" style="position:static;">New on MERCADO</span>` : `<span class="badge mercado" style="position:static;">MERCADO</span>`}
+    </div>
+    <div class="pd-title">${p.title}</div>
+    <div class="pd-price">${fmt(p.price)}</div>
+    <div class="pd-country">${p.country ? 'Sourced from '+p.flag+' '+p.country : 'MERCADO warehouse stock'}</div>
+    <div class="pd-actions">
+      <button class="btn btn-secondary" onclick="addToCart('${p.id}')">Add to Cart</button>
+      <button class="btn btn-primary" onclick="buyNow('${p.id}')">Buy Now</button>
+    </div>
+    <div class="pd-desc">${p.desc}</div>
+    <div class="pd-extra-row">
+      <button class="btn ${isWatched?'btn-primary':'btn-ghost'}" onclick="toggleWatch('${p.id}')">★ ${isWatched?'Watching':'Watch'}</button>
+      <button class="btn ${isSaved?'btn-primary':'btn-ghost'}" onclick="toggleSave('${p.id}')">🔖 ${isSaved?'Saved':'Save'}</button>
+    </div>
+    <div class="offer-box">
+      <b style="font-size:13.5px;">Make an offer</b>
+      <input id="offerAmount" type="number" placeholder="Your offer (${clientCountry.currency})" min="1">
+      <button class="btn btn-secondary" onclick="makeOffer('${p.id}')">Submit offer</button>
+    </div>
+    <div class="help-box">
+      <b style="font-size:13.5px;">Need help with this item?</b>
+      <div class="support-line">
+        <a class="btn btn-ghost" style="text-align:center;" href="tel:${SUPPORT_PHONE}">📞 Call support</a>
+        <button class="btn btn-ghost" onclick="askAI('${p.id}')">🤖 Ask AI</button>
+      </div>
+      <div class="qa" id="aiAnswerBox">Ask about sizing, condition, shipping — our assistant will answer using this listing's details.</div>
+    </div>
+  `;
+}
+function toggleSave(id){ if(saved.has(id)) saved.delete(id); else saved.add(id); renderProductDetail(id); }
+function addToCart(id){ cart[id]=(cart[id]||0)+1; showToast("Added to cart"); }
+function buyNow(id){ addToCart(id); goToCheckout(); }
+
+function makeOffer(id){
+  const p = findProduct(id);
+  const amt = parseFloat(document.getElementById('offerAmount').value);
+  if(!amt || amt<=0){ showToast("Enter a valid offer amount"); return; }
+  offers.unshift({id:'off-'+Date.now(), product:p, amount:amt, status:'Pending'});
+  showToast("Offer submitted");
+  document.getElementById('offerAmount').value='';
+}
+
+async function askAI(id){
+  const p = findProduct(id);
+  const box = document.getElementById('aiAnswerBox');
+  box.textContent = "Thinking…";
+  const question = "What's the condition, and is shipping included?";
+  const answer = await callClaude(
+    `You are a marketplace shopping assistant. A customer is asking about this listing: Title: "${p.title}". Price: ${fmt(p.price)}. Description: "${p.desc}". Country of origin: ${p.country||'local warehouse'}. Customer question: "${question}" Answer concisely (2-3 sentences) using only the info given, and suggest contacting support for anything not covered.`,
+    `This item is described as: ${p.desc} For anything not covered here, feel free to contact our support team directly.`
+  );
+  box.textContent = answer;
+}
+
+/* ---------------- Cart ---------------- */
+function cartEntries(){ return Object.entries(cart).map(([id,qty])=>({p:findProduct(id),qty})).filter(e=>e.p); }
+function cartSubtotalEUR(){ return cartEntries().reduce((s,e)=>s+e.p.price*e.qty,0); }
+function renderCart(){
+  const entries = cartEntries();
+  const itemsWrap = document.getElementById('cartItemsWrap');
+  const totalsWrap = document.getElementById('cartTotalsWrap');
+  if(entries.length===0){
+    itemsWrap.innerHTML = `<div class="empty-note">Your cart is empty.</div>`;
+    totalsWrap.innerHTML = '';
+    return;
+  }
+  itemsWrap.innerHTML = entries.map(e=>`
+    <div class="cart-row">
+      <img src="${e.p.img}">
+      <div class="info">
+        <div class="name">${e.p.title}</div>
+        <div class="unit">${fmt(e.p.price)} each</div>
+        <div class="qty-ctrl">
+          <button onclick="changeQty('${e.p.id}',-1)">−</button><span>${e.qty}</span><button onclick="changeQty('${e.p.id}',1)">+</button>
+        </div>
+      </div>
+      <div class="mono">${fmt(e.p.price*e.qty)}</div>
+    </div>`).join('');
+  const sub = cartSubtotalEUR();
+  const ship = sub>0 ? 4.5 : 0;
+  const total = sub+ship;
+  totalsWrap.innerHTML = `
+    <div class="totals-box">
+      <div class="row"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+      <div class="row"><span>Shipping</span><span>${fmt(ship)}</span></div>
+      <div class="row grand"><span>Total</span><span>${fmt(total)}</span></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:14px;" onclick="goToCheckout()">Buy</button>`;
+}
+function changeQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; renderCart(); }
+
+/* ---------------- Checkout flow ---------------- */
+function goToCheckout(){
+  if(cartEntries().length===0){ showToast("Your cart is empty"); showView('cart'); return; }
+  if(!user){ showView('signup'); } else { showView('address'); }
+}
+function submitSignup(){
+  const name=document.getElementById('su-name').value.trim();
+  const email=document.getElementById('su-email').value.trim();
+  const phone=document.getElementById('su-phone').value.trim();
+  const address=document.getElementById('su-address').value.trim();
+  const city=document.getElementById('su-city').value.trim();
+  const zip=document.getElementById('su-zip').value.trim();
+  if(!name||!email||!phone||!address||!city){ showToast("Please fill in all fields"); return; }
+  user = {name,email,phone,address,city,zip,country:clientCountry.name};
+  showView('address');
+}
+function renderAddressReadout(){
+  if(!user) return;
+  document.getElementById('addressReadout').innerHTML = `
+    <b>${user.name}</b><br>${user.address}<br>${user.city} ${user.zip}<br>${user.country}<br>${user.phone} · ${user.email}`;
+}
+function renderPayment(){
+  const sub = cartSubtotalEUR();
+  const total = sub + (sub>0?4.5:0);
+  document.getElementById('payTotalLine').innerHTML = `Total due: <b class="mono" style="color:var(--text);">${fmt(total)}</b>`;
+}
+document.addEventListener('change', e=>{
+  if(e.target.name==='pay'){
+    document.getElementById('cardFieldsWrap').style.display = e.target.value==='card' ? 'block':'none';
+  }
+});
+function submitPayment(){
+  const method = document.querySelector('input[name=pay]:checked').value;
+  if(method==='card'){
+    const card=document.getElementById('pay-card').value, exp=document.getElementById('pay-exp').value, cvc=document.getElementById('pay-cvc').value;
+    if(!card||!exp||!cvc){ showToast("Fill in card details"); return; }
+  }
+  const btn = document.getElementById('payBtn');
+  btn.disabled=true; btn.textContent='Processing…';
+  setTimeout(()=>{
+    const order = {id:'MC-'+Math.random().toString(36).slice(2,8).toUpperCase(), items:cartEntries(), total:cartSubtotalEUR()+4.5, method};
+    purchases.unshift(order);
+    inbox.unshift({icon:"✅",title:"Order placed",body:`Order ${order.id} confirmed — our team will contact you to confirm details.`,time:"Just now"});
+    updateInboxBadge();
+    cart = {};
+    document.getElementById('orderIdOut').textContent = `Order ${order.id} · ${fmt(order.total)} · ${method.toUpperCase()}`;
+    btn.disabled=false; btn.textContent='Pay now';
+    showView('confirm');
+  }, 1000);
+}
+
+/* ---------------- My Mercado ---------------- */
+function renderMyMercado(){
+  const acc = document.getElementById('accountCard');
+  if(!user){
+    acc.innerHTML = `
+      <div class="avatar-circle">?</div>
+      <div><div class="account-name">Not signed in</div><div class="account-email">Sign in to see your orders, offers & watchlist</div></div>
+      <button class="account-edit" onclick="showView('signup')">Sign in</button>`;
+  } else {
+    acc.innerHTML = `
+      <div class="avatar-circle">${user.name.charAt(0).toUpperCase()}</div>
+      <div><div class="account-name">${user.name}</div><div class="account-email">${user.email}</div></div>
+      <button class="account-edit" onclick="showView('signup')">Edit</button>`;
+  }
+  setMMTab(currentMMTab||'watchlist');
+  renderRecentlyViewed();
+}
+let currentMMTab='watchlist';
+function setMMTab(tab){
+  currentMMTab=tab;
+  document.querySelectorAll('.mm-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  const wrap = document.getElementById('mmTabContent');
+  if(tab==='watchlist'){
+    const items = [...watchlist].map(id=>findProduct(id)).filter(Boolean);
+    wrap.innerHTML = items.length ? items.map(p=>mmItemHTML(p)).join('') : `<div class="empty-note">Nothing watched yet.</div>`;
+  } else if(tab==='saved'){
+    const items = [...saved].map(id=>findProduct(id)).filter(Boolean);
+    wrap.innerHTML = items.length ? items.map(p=>mmItemHTML(p)).join('') : `<div class="empty-note">Nothing saved yet.</div>`;
+  } else if(tab==='purchases'){
+    wrap.innerHTML = purchases.length ? purchases.map(o=>`
+      <div class="mm-list-item">
+        <img src="${o.items[0]?.p.img||''}">
+        <div><div class="t">Order ${o.id}</div><div class="sub">${o.items.length} item(s) · ${fmt(o.total)}</div></div>
+        <span class="mm-status done">Placed</span>
+      </div>`).join('') : `<div class="empty-note">No purchases yet.</div>`;
+  } else if(tab==='offers'){
+    wrap.innerHTML = offers.length ? offers.map(o=>`
+      <div class="mm-list-item">
+        <img src="${o.product.img}">
+        <div><div class="t">${o.product.title}</div><div class="sub">Your offer: ${fmt(o.amount)}</div></div>
+        <span class="mm-status pending">${o.status}</span>
+      </div>`).join('') : `<div class="empty-note">No offers or bids yet.</div>`;
+  }
+}
+function mmItemHTML(p){
+  return `<div class="mm-list-item" onclick="openProduct('${p.id}')">
+    <img src="${p.img}"><div><div class="t">${p.title}</div><div class="sub">${fmt(p.price)}</div></div>
+  </div>`;
+}
+function renderRecentlyViewed(){
+  const wrap = document.getElementById('recentlyViewedWrap');
+  wrap.innerHTML = recentlyViewed.length ? recentlyViewed.map(p=>mmItemHTML(p)).join('') : `<div class="empty-note">Items you view will show up here.</div>`;
+}
+
+/* ---------------- Inbox ---------------- */
+function renderInbox(){
+  const wrap = document.getElementById('inboxWrap');
+  wrap.innerHTML = inbox.length ? inbox.map(n=>`
+    <div class="inbox-item">
+      <div class="inbox-icon">${n.icon}</div>
+      <div><div class="title">${n.title}</div><div class="body">${n.body}</div><div class="time">${n.time}</div></div>
+    </div>`).join('') : `<div class="empty-note">Nothing yet — new arrivals and promos will show up here.</div>`;
+}
+function updateInboxBadge(){
+  const badge = document.getElementById('inboxBadge');
+  badge.textContent = inbox.length;
+  badge.style.display = inbox.length>0 ? 'flex':'none';
+}
+
+/* ---------------- Affiliate ---------------- */
+function joinAffiliate(){
+  const name = document.getElementById('af-name').value.trim();
+  const email = document.getElementById('af-email').value.trim();
+  const bio = document.getElementById('af-bio').value.trim();
+  if(!name||!email||!email.includes('@')){ showToast("Enter a name and valid email"); return; }
+  const code = (name.slice(0,3)+Math.random().toString(36).slice(2,6)).toUpperCase();
+  affiliate = {name,email,bio,code, link:`https://mercado.example/?ref=${code}`,
+    monthly:[ {m:"Mar",sales:4,earn:18.50},{m:"Apr",sales:7,earn:34.20},{m:"May",sales:3,earn:15.00},
+              {m:"Jun",sales:9,earn:48.75},{m:"Jul",sales:6,earn:29.40},{m:"Aug",sales:5,earn:26.10} ] };
+  document.getElementById('affSignupZone').style.display='none';
+  document.getElementById('affDashZone').style.display='block';
+  renderAffiliate();
+  showToast("Welcome to the affiliate program!");
+}
+function renderAffiliate(){
+  if(!affiliate) return;
+  document.getElementById('affWelcomePanel').innerHTML = `
+    <h3>Welcome to our affiliate program, ${affiliate.name}! 🎉</h3>
+    <p style="font-size:13px;color:var(--text-dim);line-height:1.6;">You're earning 15% commission on every MERCADO sale you refer. Your code: <b class="mono">${affiliate.code}</b>${affiliate.bio?`<br>Linked: ${affiliate.bio}`:''}</p>`;
+  document.getElementById('affRefLink').value = affiliate.link;
+
+  const chart = document.getElementById('affChart');
+  const max = Math.max(...affiliate.monthly.map(m=>m.earn));
+  chart.innerHTML = affiliate.monthly.map(m=>`
+    <div class="bar-wrap"><div class="bar" style="height:${(m.earn/max*100).toFixed(0)}%;"></div><div class="lbl">${m.m}</div></div>
+  `).join('');
+  document.getElementById('affTotalSales').textContent = affiliate.monthly.reduce((s,m)=>s+m.sales,0);
+  document.getElementById('affTotalEarned').textContent = '€'+affiliate.monthly.reduce((s,m)=>s+m.earn,0).toFixed(2);
+  document.getElementById('affAvatarLbl').textContent = AVATARS[affSelectedAvatar].emoji;
+
+  document.getElementById('avatarSelect').innerHTML = AVATARS.map((a,i)=>`
+    <button class="avatar-opt ${i===affSelectedAvatar?'active':''}" onclick="selectAvatar(${i})">
+      <div class="em">${a.emoji}</div>${a.name}
+    </button>`).join('');
+
+  document.getElementById('affProductsWrap').innerHTML = allProducts().map(p=>`
+    <div class="aff-product">
+      <div class="aff-product-top">
+        <img src="${p.img}">
+        <div><div class="t">${p.title}</div><div class="d">${p.desc.slice(0,70)}${p.desc.length>70?'…':''}</div>
+        <div class="aff-commission">${fmt(p.price)} · you earn ${fmt(p.price*0.15)}</div></div>
+      </div>
+      <button class="btn btn-secondary" style="margin-top:10px;" onclick="generateAd('${p.id}')">✨ Generate AI ad</button>
+      <div class="ad-output" id="ad-out-${p.id}">Pick your avatar above, then generate an ad for this product.</div>
+    </div>`).join('');
+}
+function selectAvatar(i){ affSelectedAvatar=i; renderAffiliate(); }
+
+async function generateAd(productId){
+  const p = findProduct(productId);
+  const out = document.getElementById('ad-out-'+productId);
+  out.textContent = "Writing your ad…";
+  const persona = AVATARS[affSelectedAvatar];
+  const commission = (p.price*0.15).toFixed(2);
+  const ad = await callClaude(
+    `Write a short, punchy 2-3 sentence social media ad promoting this marketplace product. Persona/voice: "${persona.name}" — ${persona.voice}. Product: "${p.title}". Description: "${p.desc}". Price: ${fmt(p.price)}. Include the price and a clear call to action. Max 1-2 emojis, no hashtags spam, no fabricated claims. Output only the ad text.`,
+    `${persona.emoji} ${p.title} — ${p.desc.slice(0,60)}... Get it now for ${fmt(p.price)}!`
+  );
+  out.textContent = ad;
+}
+function copyAffLink(){
+  const input = document.getElementById('affRefLink');
+  input.select();
+  navigator.clipboard?.writeText(input.value).then(()=>showToast("Link copied"));
+}
+
+/* ---------------- AI helper (real Anthropic API call, with fallback) ---------------- */
+async function callClaude(prompt, fallback){
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 300,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await response.json();
+    const text = (data.content||[]).map(b=>b.text||'').join('').trim();
+    return text || fallback;
+  }catch(err){
+    console.error("AI call failed:", err);
+    return fallback;
+  }
+}
+async function rewriteDescriptionAI(title, desc){
+  return await callClaude(
+    `Rewrite this eBay product description into an exciting, upbeat 2-3 sentence "MERCADO style" marketplace description. Keep it factual — do not invent claims. Title: "${title}". Original description: "${desc}". Output only the rewritten description text.`,
+    `Now on MERCADO: ${desc}`
+  );
+}
+
+/* ---------------- Toast ---------------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1900);
+}
+
+init();
+</script>
+</body>
+</html>
